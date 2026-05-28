@@ -2,283 +2,327 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const codeLines = [
-  { text: "import torch, cv2, numpy as np", color: "#00f5ff" },
-  { text: "from biometrics import FaceNet, IrisNet", color: "#a855f7" },
-  { text: "model = BiometricAI(layers=128)", color: "#f1f5f9" },
-  { text: "def authenticate(scan):", color: "#f59e0b" },
-  { text: "    features = model.extract(scan)", color: "#a855f7" },
-  { text: "    score = model.match(features)", color: "#a855f7" },
-  { text: "    return score > 0.97  # 97% threshold", color: "#6b7280" },
-  { text: "# 🚀 AI system online — accuracy: 99.4%", color: "#22c55e" },
+/* ── "Hello World" typed on the big background screen ── */
+const helloLines = [
+  { text: 'print("Hello, World! 👋")', color: "#00f5ff" },
+  { text: "# Welcome to my portfolio", color: "#6b7280" },
+  { text: "name = 'Sarathi Kumar K'", color: "#a855f7" },
+  { text: "role = 'AI Engineer 🤖'", color: "#f59e0b" },
+  { text: "print(f'Hi, I am {name}')", color: "#00f5ff" },
+  { text: "# Loading awesome stuff... 🚀", color: "#22c55e" },
 ];
 
-const floatingEmojis = ["🤖", "🧠", "⚡", "🔬", "💻", "🛸", "✨", "🎯"];
+/* ── Small dino terminal lines ── */
+const dinoLines = [
+  { text: "import ai, biometrics", color: "#00f5ff" },
+  { text: "model.load('sarathi_v2')", color: "#a855f7" },
+  { text: "accuracy = 99.4  # 🎯", color: "#22c55e" },
+  { text: "deploy(portfolio=True)", color: "#f59e0b" },
+];
 
-function FloatingEmoji({ emoji, delay }: { emoji: string; delay: number }) {
+/* ─────────────── BIG BACKGROUND MONITOR ─────────────── */
+function BigMonitor({ inView }: { inView: boolean }) {
+  const [lineIdx, setLineIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(0);
+  const [displayed, setDisplayed] = useState<{ text: string; color: string }[]>([]);
+  const [blink, setBlink] = useState(true);
+
+  useEffect(() => {
+    const b = setInterval(() => setBlink(v => !v), 530);
+    return () => clearInterval(b);
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (lineIdx >= helloLines.length) return;
+    const line = helloLines[lineIdx].text;
+    if (charIdx < line.length) {
+      const t = setTimeout(() => setCharIdx(c => c + 1), 38 + Math.random() * 22);
+      return () => clearTimeout(t);
+    } else {
+      const t = setTimeout(() => {
+        setDisplayed(d => [...d, helloLines[lineIdx]]);
+        setLineIdx(l => l + 1);
+        setCharIdx(0);
+      }, 260);
+      return () => clearTimeout(t);
+    }
+  }, [lineIdx, charIdx, inView]);
+
+  const currentLine = lineIdx < helloLines.length ? helloLines[lineIdx].text.slice(0, charIdx) : "";
+  const currentColor = lineIdx < helloLines.length ? helloLines[lineIdx].color : "#f1f5f9";
+
   return (
     <motion.div
-      className="absolute text-2xl pointer-events-none select-none"
-      style={{ left: `${10 + Math.random() * 80}%`, top: `${10 + Math.random() * 80}%` }}
-      initial={{ opacity: 0, y: 20, scale: 0.5 }}
-      animate={{ opacity: [0, 0.7, 0.7, 0], y: [-20, -80], scale: [0.5, 1, 1, 0.3] }}
-      transition={{ delay, duration: 4, repeat: Infinity, repeatDelay: Math.random() * 6 }}
+      className="absolute inset-0 flex items-center justify-center pointer-events-none"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.3, duration: 1 }}
     >
-      {emoji}
+      {/* Monitor bezel */}
+      <div
+        className="relative"
+        style={{
+          width: "min(780px, 88vw)",
+          marginTop: "-60px",
+        }}
+      >
+        {/* Screen outer */}
+        <div
+          className="relative rounded-2xl overflow-hidden"
+          style={{
+            background: "#020810",
+            border: "2px solid rgba(0,245,255,0.15)",
+            boxShadow: "0 0 60px rgba(0,245,255,0.06), 0 0 120px rgba(168,85,247,0.04)",
+          }}
+        >
+          {/* Scanline overlay */}
+          <div className="absolute inset-0 pointer-events-none z-10"
+            style={{
+              backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px)",
+            }} />
+
+          {/* Title bar */}
+          <div className="flex items-center gap-2 px-5 py-3 border-b border-white/5"
+            style={{ background: "rgba(0,245,255,0.03)" }}>
+            <div className="w-3 h-3 rounded-full bg-red-500/60"/>
+            <div className="w-3 h-3 rounded-full bg-yellow-500/60"/>
+            <div className="w-3 h-3 rounded-full bg-green-500/60"/>
+            <div className="flex-1 text-center font-mono text-xs text-white/25">
+              sarathi_portfolio.py — Python 3.11 🐍
+            </div>
+            <div className="flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                style={{ boxShadow: "0 0 6px #00ff88" }}/>
+              <span className="text-[10px] font-mono text-emerald-400/60">RUNNING</span>
+            </div>
+          </div>
+
+          {/* Code area */}
+          <div className="p-6 font-mono text-sm" style={{ minHeight: 220 }}>
+            {/* Line numbers + code */}
+            {displayed.map((line, i) => (
+              <motion.div
+                key={i}
+                className="flex gap-4 mb-1"
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.15 }}
+              >
+                <span className="text-white/15 text-xs pt-0.5 w-6 text-right select-none flex-shrink-0">
+                  {i + 1}
+                </span>
+                <span style={{ color: line.color }}>{line.text}</span>
+              </motion.div>
+            ))}
+            {lineIdx < helloLines.length && (
+              <div className="flex gap-4 mb-1">
+                <span className="text-white/15 text-xs pt-0.5 w-6 text-right select-none flex-shrink-0">
+                  {displayed.length + 1}
+                </span>
+                <span style={{ color: currentColor }}>
+                  {currentLine}
+                  <span
+                    className="inline-block w-2.5 h-4 rounded-sm align-middle ml-0.5"
+                    style={{ background: currentColor, opacity: blink ? 1 : 0, boxShadow: `0 0 8px ${currentColor}` }}
+                  />
+                </span>
+              </div>
+            )}
+            {lineIdx >= helloLines.length && (
+              <motion.div
+                className="flex gap-4 mt-3"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                <span className="text-white/15 text-xs w-6 text-right select-none">▶</span>
+                <span className="text-emerald-400">
+                  Hello, World! 👋
+                  <br/>
+                  Hi, I am Sarathi Kumar K
+                  <br/>
+                  <span className="text-white/40 text-xs">Process finished with exit code 0 ✅</span>
+                </span>
+              </motion.div>
+            )}
+          </div>
+
+          {/* Bottom status bar */}
+          <div className="px-5 py-2 flex items-center gap-4 border-t border-white/5 text-[10px] font-mono text-white/25"
+            style={{ background: "rgba(0,245,255,0.02)" }}>
+            <span>🐍 Python 3.11</span>
+            <span>UTF-8</span>
+            <span>Ln {displayed.length + 1}</span>
+            <div className="ml-auto text-emerald-400/50">● sarathi_ai</div>
+          </div>
+        </div>
+
+        {/* Monitor stand */}
+        <div className="flex justify-center">
+          <div style={{ width: 80, height: 16, background: "#0d1a36", borderRadius: "0 0 4px 4px", borderTop: "none",
+            boxShadow: "0 4px 20px rgba(0,0,0,0.5)" }} />
+        </div>
+        <div className="flex justify-center">
+          <div style={{ width: 140, height: 8, background: "#0a1428", borderRadius: 4 }} />
+        </div>
+      </div>
     </motion.div>
   );
 }
 
-function CodeTyping() {
+/* ─────────────── DINO WITH LAPTOP (small, front) ─────────────── */
+function DinoAtLaptop() {
   const [lineIdx, setLineIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
   const [displayed, setDisplayed] = useState<{ text: string; color: string }[]>([]);
   const [blink, setBlink] = useState(true);
   const [armUp, setArmUp] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
-    if (!mounted) return;
     const b = setInterval(() => setBlink(v => !v), 500);
     return () => clearInterval(b);
-  }, [mounted]);
+  }, []);
 
   useEffect(() => {
-    if (!mounted) return;
-    if (lineIdx >= codeLines.length) return;
-    const line = codeLines[lineIdx].text;
+    if (lineIdx >= dinoLines.length) {
+      const t = setTimeout(() => { setDisplayed([]); setLineIdx(0); setCharIdx(0); }, 2500);
+      return () => clearTimeout(t);
+    }
+    const line = dinoLines[lineIdx].text;
     if (charIdx < line.length) {
-      const t = setTimeout(() => {
-        setCharIdx(c => c + 1);
-        setArmUp(v => !v);
-      }, 45 + Math.random() * 30);
+      const t = setTimeout(() => { setCharIdx(c => c + 1); setArmUp(v => !v); }, 50 + Math.random() * 30);
       return () => clearTimeout(t);
     } else {
       const t = setTimeout(() => {
-        setDisplayed(d => [...d, codeLines[lineIdx]]);
-        setLineIdx(l => l + 1);
-        setCharIdx(0);
-      }, 250);
+        setDisplayed(d => [...d, dinoLines[lineIdx]]);
+        setLineIdx(l => l + 1); setCharIdx(0);
+      }, 280);
       return () => clearTimeout(t);
     }
-  }, [lineIdx, charIdx, mounted]);
+  }, [lineIdx, charIdx]);
 
-  const currentLine = lineIdx < codeLines.length ? codeLines[lineIdx].text.slice(0, charIdx) : "";
-  const currentColor = lineIdx < codeLines.length ? codeLines[lineIdx].color : "#f1f5f9";
+  const currentLine = lineIdx < dinoLines.length ? dinoLines[lineIdx].text.slice(0, charIdx) : "";
+  const currentColor = lineIdx < dinoLines.length ? dinoLines[lineIdx].color : "#f1f5f9";
 
   return (
-    <div className="flex flex-col items-center gap-8">
-      {/* BIG Dino with laptop */}
+    <motion.div
+      className="relative flex flex-col items-center z-20"
+      animate={{ y: [0, -6, 0] }}
+      transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+    >
+      {/* SVG Dino + laptop */}
+      <svg viewBox="0 0 200 180" width="200" height="180" xmlns="http://www.w3.org/2000/svg">
+        {/* Laptop base */}
+        <rect x="20" y="130" width="160" height="12" rx="4" fill="#1a2744" stroke="#00f5ff" strokeWidth="1.5"/>
+        {/* Screen */}
+        <rect x="30" y="62" width="140" height="70" rx="5" fill="#060c1a" stroke="#00f5ff" strokeWidth="1.5"/>
+        <rect x="35" y="67" width="130" height="60" rx="3" fill="#030814"/>
+
+        {/* Code lines on dino laptop screen (tiny) */}
+        {displayed.slice(-3).map((l, i) => (
+          <text key={i} x="40" y={76 + i * 10} fontSize="5" fontFamily="monospace" fill={l.color} opacity="0.9">
+            {l.text.slice(0, 22)}
+          </text>
+        ))}
+        {lineIdx < dinoLines.length && (
+          <text x="40" y={76 + Math.min(displayed.length, 2) * 10} fontSize="5" fontFamily="monospace" fill={currentColor} opacity="0.9">
+            {currentLine.slice(0, 22)}
+            {blink && <tspan fill={currentColor}>|</tspan>}
+          </text>
+        )}
+
+        {/* Dino body */}
+        <ellipse cx="108" cy="98" rx="22" ry="26" fill="#22c55e"/>
+        {/* Head */}
+        <ellipse cx="128" cy="72" rx="18" ry="15" fill="#22c55e"/>
+        {/* Snout */}
+        <ellipse cx="143" cy="77" rx="10" ry="7" fill="#16a34a"/>
+        {/* Eye */}
+        <circle cx="136" cy="67" r="4" fill="white"/>
+        <circle cx="137.5" cy="67" r="2" fill="#0a0e1a"/>
+        <circle cx="138" cy="66.5" r="0.8" fill="white"/>
+        {/* Smile */}
+        <path d="M138 79 Q143 83 149 79" stroke="#15803d" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+        <rect x="140" y="79" width="2.5" height="3" rx="0.8" fill="white"/>
+        <rect x="144" y="79" width="2.5" height="2.5" rx="0.8" fill="white"/>
+
+        {/* LEFT ARM typing */}
+        <g transform={armUp ? "rotate(-28, 95, 104)" : "rotate(-8, 95, 104)"} style={{ transition: "transform 0.07s" }}>
+          <path d="M95 104 Q83 116 77 130" stroke="#16a34a" strokeWidth="7" fill="none" strokeLinecap="round"/>
+          <circle cx="75" cy="132" r="4" fill="#16a34a"/>
+        </g>
+        {/* RIGHT ARM typing */}
+        <g transform={armUp ? "rotate(8, 122, 104)" : "rotate(28, 122, 104)"} style={{ transition: "transform 0.07s" }}>
+          <path d="M122 104 Q133 116 138 130" stroke="#16a34a" strokeWidth="7" fill="none" strokeLinecap="round"/>
+          <circle cx="140" cy="132" r="4" fill="#16a34a"/>
+        </g>
+
+        {/* Tail */}
+        <path d="M88 112 Q70 126 56 118 Q50 113 58 108" stroke="#22c55e" strokeWidth="8" fill="none" strokeLinecap="round"/>
+        <circle cx="57" cy="107" r="5" fill="#16a34a"/>
+
+        {/* Legs */}
+        <rect x="98" y="120" width="10" height="14" rx="5" fill="#16a34a"/>
+        <rect x="114" y="120" width="10" height="14" rx="5" fill="#16a34a"/>
+        <ellipse cx="103" cy="135" rx="8" ry="3.5" fill="#15803d"/>
+        <ellipse cx="119" cy="135" rx="8" ry="3.5" fill="#15803d"/>
+
+        {/* Spikes */}
+        {[0,1,2,3].map(i => (
+          <polygon key={i}
+            points={`${93+i*6},${90-i} ${97+i*6},${81-i} ${101+i*6},${90-i}`}
+            fill="#15803d"
+          />
+        ))}
+
+        {/* Sparkles */}
+        {blink && <>
+          <circle cx="165" cy="55" r="2.5" fill="#f59e0b" opacity="0.8"/>
+          <circle cx="170" cy="65" r="1.5" fill="#00f5ff" opacity="0.6"/>
+          <circle cx="52" cy="60" r="1.5" fill="#a855f7" opacity="0.7"/>
+        </>}
+      </svg>
+
+      {/* Small floating terminal label */}
       <motion.div
-        className="relative"
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-        style={{ width: 220, height: 200 }}
-      >
-        <svg viewBox="0 0 220 200" width="220" height="200" xmlns="http://www.w3.org/2000/svg">
-          {/* Glow behind dino */}
-          <ellipse cx="110" cy="180" rx="70" ry="12" fill="#22c55e" opacity="0.15" filter="url(#glow)"/>
-          <defs>
-            <filter id="glow">
-              <feGaussianBlur stdDeviation="6" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <filter id="screenGlow">
-              <feGaussianBlur stdDeviation="3" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-
-          {/* Laptop base */}
-          <rect x="25" y="148" width="170" height="14" rx="5" fill="#1a2744" stroke="#00f5ff" strokeWidth="2"/>
-          {/* Laptop hinge */}
-          <rect x="65" y="145" width="90" height="5" rx="2" fill="#0d1a36"/>
-          {/* Laptop screen outer */}
-          <rect x="35" y="72" width="150" height="76" rx="6" fill="#0a0e1a" stroke="#00f5ff" strokeWidth="2"/>
-          {/* Screen inner glow */}
-          <rect x="40" y="77" width="140" height="66" rx="3" fill="#030814"/>
-          {/* Screen glow overlay */}
-          <rect x="40" y="77" width="140" height="66" rx="3" fill="rgba(0,245,255,0.03)" filter="url(#screenGlow)"/>
-
-          {/* Code lines on screen */}
-          <rect x="46" y="84" width="72" height="3" rx="1.5" fill="#00f5ff" opacity="0.9"/>
-          <rect x="46" y="91" width="100" height="3" rx="1.5" fill="#a855f7" opacity="0.8"/>
-          <rect x="46" y="98" width="88" height="3" rx="1.5" fill="#f1f5f9" opacity="0.7"/>
-          <rect x="46" y="105" width="60" height="3" rx="1.5" fill="#f59e0b" opacity="0.8"/>
-          <rect x="52" y="112" width="80" height="3" rx="1.5" fill="#a855f7" opacity="0.6"/>
-          <rect x="52" y="119" width="76" height="3" rx="1.5" fill="#a855f7" opacity="0.5"/>
-          {/* Active cursor on screen */}
-          <rect x="46" y="126" width="10" height="3" rx="1.5" fill="#00f5ff" opacity={blink ? 1 : 0}/>
-          {/* Screen reflection */}
-          <path d="M40 77 Q110 85 180 77" stroke="white" strokeWidth="0.5" fill="none" opacity="0.04"/>
-
-          {/* Dino body */}
-          <ellipse cx="115" cy="105" rx="26" ry="30" fill="#22c55e"/>
-          {/* Dino head */}
-          <ellipse cx="137" cy="72" rx="20" ry="18" fill="#22c55e"/>
-          {/* Snout */}
-          <ellipse cx="154" cy="78" rx="12" ry="9" fill="#16a34a"/>
-          {/* Eye white */}
-          <circle cx="146" cy="66" r="5" fill="white"/>
-          <circle cx="148" cy="66" r="2.5" fill="#0a0e1a"/>
-          <circle cx="149" cy="65" r="1" fill="white"/>
-          {/* Nostril */}
-          <circle cx="161" cy="76" r="1.5" fill="#15803d"/>
-          {/* Smile */}
-          <path d="M150 82 Q156 88 164 82" stroke="#15803d" strokeWidth="2" fill="none" strokeLinecap="round"/>
-          {/* Teeth */}
-          <rect x="152" y="82" width="3" height="4" rx="1" fill="white"/>
-          <rect x="157" y="82" width="3" height="3" rx="1" fill="white"/>
-
-          {/* Left arm — typing alternating */}
-          <g transform={armUp ? "rotate(-30, 100, 112)" : "rotate(-10, 100, 112)"} style={{ transition: "transform 0.07s" }}>
-            <path d="M100 112 Q86 126 80 142" stroke="#16a34a" strokeWidth="9" fill="none" strokeLinecap="round"/>
-            <circle cx="78" cy="144" r="5" fill="#16a34a"/>
-          </g>
-          {/* Right arm — typing alternating */}
-          <g transform={armUp ? "rotate(10, 135, 112)" : "rotate(30, 135, 112)"} style={{ transition: "transform 0.07s" }}>
-            <path d="M135 112 Q148 126 154 142" stroke="#16a34a" strokeWidth="9" fill="none" strokeLinecap="round"/>
-            <circle cx="156" cy="144" r="5" fill="#16a34a"/>
-          </g>
-
-          {/* Tail */}
-          <path d="M92 120 Q70 136 55 126 Q48 120 58 114" stroke="#22c55e" strokeWidth="10" fill="none" strokeLinecap="round"/>
-          <circle cx="57" cy="113" r="6" fill="#16a34a"/>
-
-          {/* Legs */}
-          <rect x="104" y="130" width="12" height="18" rx="6" fill="#16a34a"/>
-          <rect x="122" y="130" width="12" height="18" rx="6" fill="#16a34a"/>
-          {/* Feet */}
-          <ellipse cx="110" cy="149" rx="9" ry="4" fill="#15803d"/>
-          <ellipse cx="128" cy="149" rx="9" ry="4" fill="#15803d"/>
-
-          {/* Spikes */}
-          {[0,1,2,3,4].map(i => (
-            <polygon key={i}
-              points={`${100+i*7},${96-i*1.5} ${104+i*7},${84-i*1.5} ${108+i*7},${96-i*1.5}`}
-              fill="#15803d"
-            />
-          ))}
-
-          {/* Sparkles */}
-          {blink && <>
-            <circle cx="180" cy="58" r="3" fill="#f59e0b" opacity="0.9"/>
-            <circle cx="186" cy="70" r="2" fill="#00f5ff" opacity="0.7"/>
-            <circle cx="68" cy="65" r="2" fill="#a855f7" opacity="0.8"/>
-            <circle cx="60" cy="78" r="1.5" fill="#00f5ff" opacity="0.5"/>
-          </>}
-          {!blink && <>
-            <circle cx="183" cy="56" r="2" fill="#f59e0b" opacity="0.6"/>
-            <circle cx="65" cy="68" r="2.5" fill="#00f5ff" opacity="0.5"/>
-            <circle cx="188" cy="80" r="1.5" fill="#a855f7" opacity="0.6"/>
-          </>}
-
-          {/* Typing indicator dots */}
-          {[0,1,2].map(i => (
-            <circle key={i} cx={76 + i * 8} cy={160} r="2.5"
-              fill="#00f5ff"
-              opacity={blink && i === (Math.floor(Date.now() / 300) % 3) ? 1 : 0.2}
-            />
-          ))}
-        </svg>
-
-        {/* Ground glow */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-44 h-4 rounded-full blur-lg opacity-40"
-          style={{ background: "radial-gradient(ellipse, #22c55e, transparent)" }} />
-      </motion.div>
-
-      {/* Big code terminal */}
-      <motion.div
-        className="w-[360px] rounded-2xl overflow-hidden"
+        className="mt-1 px-3 py-1 rounded-lg font-mono text-xs"
         style={{
-          background: "#060c1a",
-          border: "1px solid rgba(0,245,255,0.3)",
-          boxShadow: "0 0 50px rgba(0,245,255,0.12), 0 0 100px rgba(124,58,237,0.08)",
+          background: "rgba(6,12,26,0.9)",
+          border: "1px solid rgba(0,245,255,0.25)",
+          color: "#00f5ff",
+          boxShadow: "0 0 14px rgba(0,245,255,0.15)",
         }}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
+        animate={{ opacity: [0.7, 1, 0.7] }}
+        transition={{ duration: 2, repeat: Infinity }}
       >
-        {/* Terminal titlebar */}
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5"
-          style={{ background: "rgba(0,245,255,0.05)" }}>
-          <div className="w-3 h-3 rounded-full bg-red-500 opacity-80"/>
-          <div className="w-3 h-3 rounded-full bg-yellow-500 opacity-80"/>
-          <div className="w-3 h-3 rounded-full bg-green-500 opacity-80"/>
-          <div className="flex-1 text-center text-xs font-mono text-white/40">sarathi_ai.py — AI Portfolio</div>
-        </div>
-
-        {/* Code area */}
-        <div className="p-4 font-mono text-sm space-y-1 min-h-[160px]">
-          {/* Prompt line */}
-          <div className="text-emerald-400/60 text-xs mb-2">$ python sarathi_ai.py</div>
-
-          {displayed.map((line, i) => (
-            <motion.div
-              key={i}
-              className="flex gap-3"
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <span className="text-white/20 select-none text-xs pt-0.5 w-5 text-right flex-shrink-0">
-                {(i + 1).toString()}
-              </span>
-              <span style={{ color: line.color }}>{line.text}</span>
-            </motion.div>
-          ))}
-
-          {lineIdx < codeLines.length && (
-            <div className="flex gap-3">
-              <span className="text-white/20 select-none text-xs pt-0.5 w-5 text-right flex-shrink-0">
-                {(displayed.length + 1).toString()}
-              </span>
-              <span style={{ color: currentColor }}>
-                {currentLine}
-                <span
-                  className="inline-block w-2 h-4 align-middle ml-0.5 rounded-sm"
-                  style={{ background: "#00f5ff", opacity: blink ? 1 : 0, boxShadow: "0 0 8px #00f5ff" }}
-                />
-              </span>
-            </div>
-          )}
-
-          {lineIdx >= codeLines.length && (
-            <motion.div
-              className="mt-2 text-emerald-400 text-xs"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
-              ✓ Portfolio loaded successfully 🎉
-            </motion.div>
-          )}
-        </div>
+        🦕 Dino is coding... ⌨️
       </motion.div>
-    </div>
+    </motion.div>
   );
 }
 
+/* ─────────────── MAIN LOADING SCREEN ─────────────── */
 export default function LoadingScreen() {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [mounted, setMounted] = useState(false);
+  const [started, setStarted] = useState(false);
 
   useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    if (!mounted) return;
+    const delay = setTimeout(() => setStarted(true), 200);
+    return () => clearTimeout(delay);
+  }, [mounted]);
 
   useEffect(() => {
     if (!mounted) return;
     const timer = setInterval(() => {
       setProgress(p => {
-        if (p >= 100) {
-          clearInterval(timer);
-          setTimeout(() => setLoading(false), 700);
-          return 100;
-        }
-        return Math.min(p + Math.random() * 6, 100);
+        if (p >= 100) { clearInterval(timer); setTimeout(() => setLoading(false), 900); return 100; }
+        return Math.min(p + Math.random() * 5, 100);
       });
-    }, 120);
+    }, 130);
     return () => clearInterval(timer);
   }, [mounted]);
 
@@ -289,78 +333,74 @@ export default function LoadingScreen() {
       {loading && (
         <motion.div
           className="fixed inset-0 z-[99999] flex flex-col items-center justify-center overflow-hidden"
-          style={{ background: "linear-gradient(135deg, #030812 0%, #080c1a 50%, #060a16 100%)" }}
-          exit={{ opacity: 0, scale: 1.05 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          style={{ background: "linear-gradient(160deg, #020810 0%, #070c1a 50%, #040912 100%)" }}
+          exit={{ opacity: 0, scale: 1.04 }}
+          transition={{ duration: 0.9, ease: "easeInOut" }}
         >
-          {/* Grid */}
-          <div className="absolute inset-0 grid-bg opacity-20" />
+          {/* Grid bg */}
+          <div className="absolute inset-0 grid-bg opacity-15" />
 
           {/* Ambient blobs */}
-          <div className="ambient-blob blob-animate w-[500px] h-[500px] opacity-15"
-            style={{ background: "radial-gradient(circle, #00f5ff, transparent)", top: "0%", left: "-10%" }} />
-          <div className="ambient-blob blob-animate w-[400px] h-[400px] opacity-12"
-            style={{ background: "radial-gradient(circle, #a855f7, transparent)", bottom: "0%", right: "-10%", animationDelay: "3s" }} />
-          <div className="ambient-blob blob-animate w-[300px] h-[300px] opacity-8"
-            style={{ background: "radial-gradient(circle, #f59e0b, transparent)", top: "50%", right: "20%", animationDelay: "1.5s" }} />
+          <div className="ambient-blob blob-animate w-[600px] h-[600px] opacity-10"
+            style={{ background: "radial-gradient(circle, #00f5ff, transparent)", top: "-15%", left: "-15%" }} />
+          <div className="ambient-blob blob-animate w-[500px] h-[500px] opacity-8"
+            style={{ background: "radial-gradient(circle, #a855f7, transparent)", bottom: "-15%", right: "-15%", animationDelay: "3s" }} />
 
-          {/* Floating emojis */}
-          {floatingEmojis.map((emoji, i) => (
-            <FloatingEmoji key={i} emoji={emoji} delay={i * 0.8} />
-          ))}
+          {/* ── BIG VIRTUAL MONITOR (background) ── */}
+          <BigMonitor inView={started} />
 
-          <div className="relative z-10 flex flex-col items-center gap-8">
-            {/* Title */}
-            <motion.div
-              className="text-center"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="text-xs font-mono tracking-[0.3em] text-cyan-400/50 uppercase mb-2">
-                &gt; Booting Portfolio...
-              </div>
-              <h1 className="text-2xl md:text-3xl font-black gradient-text tracking-wider">
-                Sarathi Kumar K
-              </h1>
-              <p className="text-xs font-mono mt-1 tracking-widest" style={{ color: "rgba(168,85,247,0.7)" }}>
-                🧠 AI ENGINEER · ⚡ BIOMETRIC SYSTEMS · 🤖 ML DEVELOPER
-              </p>
-            </motion.div>
-
-            {/* Dino + terminal */}
-            <CodeTyping />
-
-            {/* Progress bar */}
-            <motion.div
-              className="w-[360px] space-y-2"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-            >
-              <div className="flex justify-between text-xs font-mono" style={{ color: "rgba(0,245,255,0.6)" }}>
-                <span>
-                  {progress < 25 && "🦕 Initializing AI modules..."}
-                  {progress >= 25 && progress < 50 && "⚡ Loading biometric systems..."}
-                  {progress >= 50 && progress < 75 && "🧠 Compiling neural networks..."}
-                  {progress >= 75 && progress < 95 && "🔬 Running diagnostics..."}
-                  {progress >= 95 && "🚀 System ready!"}
-                </span>
-                <span>{Math.floor(progress)}%</span>
-              </div>
-              <div className="h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
-                <motion.div
-                  className="h-full rounded-full relative overflow-hidden"
-                  style={{ background: "linear-gradient(90deg, #00f5ff, #a855f7, #f59e0b)" }}
-                  animate={{ width: `${progress}%` }}
-                  transition={{ ease: "easeOut" }}
-                >
-                  <div className="absolute inset-0"
-                    style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent)", animation: "shimmer 1.5s infinite" }} />
-                </motion.div>
-              </div>
-            </motion.div>
+          {/* ── DINO (foreground, bottom center) ── */}
+          <div className="absolute bottom-32 left-1/2 -translate-x-1/2">
+            <DinoAtLaptop />
           </div>
+
+          {/* ── TITLE (top) ── */}
+          <motion.div
+            className="absolute top-8 left-1/2 -translate-x-1/2 text-center z-30"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="font-mono text-xs tracking-[0.3em] text-cyan-400/50 uppercase mb-1">
+              &gt; Booting Portfolio...
+            </p>
+            <h1 className="text-xl md:text-2xl font-black gradient-text tracking-wider">
+              Sarathi Kumar K
+            </h1>
+            <p className="text-xs font-mono mt-0.5 tracking-widest" style={{ color: "rgba(168,85,247,0.6)" }}>
+              🧠 AI ENGINEER · ⚡ BIOMETRIC SYSTEMS
+            </p>
+          </motion.div>
+
+          {/* ── PROGRESS (bottom) ── */}
+          <motion.div
+            className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[340px] z-30"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            <div className="flex justify-between text-xs font-mono mb-2" style={{ color: "rgba(0,245,255,0.55)" }}>
+              <span>
+                {progress < 25 && "🦕 Waking up the dino..."}
+                {progress >= 25 && progress < 55 && "⚡ Compiling AI modules..."}
+                {progress >= 55 && progress < 80 && "🧠 Loading neural nets..."}
+                {progress >= 80 && progress < 96 && "🔬 Running diagnostics..."}
+                {progress >= 96 && "🚀 Ready!"}
+              </span>
+              <span>{Math.floor(progress)}%</span>
+            </div>
+            <div className="h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.05)" }}>
+              <motion.div
+                className="h-full rounded-full relative overflow-hidden"
+                style={{ background: "linear-gradient(90deg, #00f5ff, #a855f7, #f59e0b)" }}
+                animate={{ width: `${progress}%` }}
+                transition={{ ease: "easeOut" }}
+              >
+                <div className="absolute inset-0"
+                  style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent)", animation: "shimmer 1.5s infinite" }} />
+              </motion.div>
+            </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

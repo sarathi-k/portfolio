@@ -148,8 +148,8 @@ export default function Contact() {
                   placeholder="John Doe"
                   className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/20 outline-none transition-all duration-300"
                   style={{
-                    background: "rgba(255,255,255,0.04)",
-                    border: errors.name ? "1px solid #ff4466" : "1px solid rgba(0,245,255,0.1)",
+                    background: "var(--input-bg)",
+                    border: errors.name ? "1px solid #ff4466" : "1px solid var(--input-border)",
                   }}
                   onFocus={e => (e.target.style.border = "1px solid rgba(0,245,255,0.4)", e.target.style.boxShadow = "0 0 15px rgba(0,245,255,0.1)")}
                   onBlur={e => (e.target.style.border = errors.name ? "1px solid #ff4466" : "1px solid rgba(0,245,255,0.1)", e.target.style.boxShadow = "none")}
@@ -167,8 +167,8 @@ export default function Contact() {
                   placeholder="john@example.com"
                   className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/20 outline-none transition-all duration-300"
                   style={{
-                    background: "rgba(255,255,255,0.04)",
-                    border: errors.email ? "1px solid #ff4466" : "1px solid rgba(0,245,255,0.1)",
+                    background: "var(--input-bg)",
+                    border: errors.email ? "1px solid #ff4466" : "1px solid var(--input-border)",
                   }}
                   onFocus={e => (e.target.style.border = "1px solid rgba(0,245,255,0.4)", e.target.style.boxShadow = "0 0 15px rgba(0,245,255,0.1)")}
                   onBlur={e => (e.target.style.border = errors.email ? "1px solid #ff4466" : "1px solid rgba(0,245,255,0.1)", e.target.style.boxShadow = "none")}
@@ -186,8 +186,8 @@ export default function Contact() {
                   placeholder="Tell me about your project..."
                   className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/20 outline-none transition-all duration-300 resize-none"
                   style={{
-                    background: "rgba(255,255,255,0.04)",
-                    border: errors.message ? "1px solid #ff4466" : "1px solid rgba(0,245,255,0.1)",
+                    background: "var(--input-bg)",
+                    border: errors.message ? "1px solid #ff4466" : "1px solid var(--input-border)",
                   }}
                   onFocus={e => (e.target.style.border = "1px solid rgba(0,245,255,0.4)", e.target.style.boxShadow = "0 0 15px rgba(0,245,255,0.1)")}
                   onBlur={e => (e.target.style.border = errors.message ? "1px solid #ff4466" : "1px solid rgba(0,245,255,0.1)", e.target.style.boxShadow = "none")}

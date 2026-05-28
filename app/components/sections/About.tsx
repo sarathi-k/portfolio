@@ -150,8 +150,8 @@ function PhotoCard() {
           >
             <div className="w-11 h-11 rounded-full flex items-center justify-center text-lg"
               style={{
-                background: "rgba(10,14,26,0.9)",
-                border: "1px solid rgba(168,85,247,0.5)",
+                background: "var(--pill-bg)",
+                border: "1px solid var(--pill-border)",
                 boxShadow: "0 0 14px rgba(168,85,247,0.4)",
                 backdropFilter: "blur(8px)",
               }}>
@@ -171,7 +171,7 @@ function PhotoCard() {
       >
         <div className="px-4 py-1.5 rounded-full font-mono text-xs font-bold"
           style={{
-            background: "rgba(10,14,26,0.95)",
+            background: "var(--pill-bg)",
             border: "1px solid rgba(0,245,255,0.3)",
             color: "#00f5ff",
             boxShadow: "0 0 16px rgba(0,245,255,0.2)",

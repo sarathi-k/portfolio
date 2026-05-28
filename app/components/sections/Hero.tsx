@@ -112,7 +112,7 @@ function LiveCodeTerminal() {
     <motion.div
       className="rounded-xl overflow-hidden"
       style={{
-        background: "rgba(4, 8, 20, 0.9)",
+        background: "var(--terminal-bg)",
         border: "1px solid rgba(0,245,255,0.2)",
         boxShadow: "0 0 30px rgba(0,245,255,0.08)",
         backdropFilter: "blur(16px)",
@@ -254,9 +254,9 @@ function HUDOrb() {
         >
           <div className="px-2 py-1 rounded-lg text-[10px] font-mono whitespace-nowrap"
             style={{
-              background: "rgba(10,14,26,0.9)",
+              background: "var(--pill-bg)",
               border: "1px solid rgba(168,85,247,0.3)",
-              color: "#e2e8f0",
+              color: "var(--text)",
               backdropFilter: "blur(8px)",
             }}>
             <div className="font-bold text-cyan-400">{label}</div>
@@ -413,7 +413,7 @@ export default function Hero() {
                   aria-label={label}
                   title={`${emoji} ${label}`}
                   className="w-11 h-11 rounded-xl flex items-center justify-center text-white/50 hover:text-cyan-400 transition-all duration-200"
-                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}
+                  style={{ background: "var(--social-btn-bg)", border: "1px solid var(--social-btn-border)" }}
                   whileHover={{ scale: 1.2, borderColor: "rgba(0,245,255,0.6)", boxShadow: "0 0 20px rgba(0,245,255,0.4)" }}
                   whileTap={{ scale: 0.9 }}
                 >

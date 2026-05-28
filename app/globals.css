@@ -6,21 +6,113 @@
   --electric: #7c3aed;
   --gold: #f59e0b;
   --pink: #ec4899;
-  --navy: #050912;
+  --bg: #050912;
+  --text: #f1f5f9;
   --glass-bg: rgba(124, 58, 237, 0.06);
   --glass-border: rgba(124, 58, 237, 0.18);
+  --nav-bg: rgba(10,14,26,0.9);
+  --card-bg: rgba(10, 8, 28, 0.7);
+  --muted: rgba(255,255,255,0.5);
+  --muted2: rgba(255,255,255,0.3);
+  --pill-bg: rgba(10,14,26,0.9);
+  --pill-border: rgba(168,85,247,0.5);
+  --terminal-bg: rgba(4,8,20,0.92);
+  --input-bg: rgba(255,255,255,0.04);
+  --input-border: rgba(0,245,255,0.1);
+  --social-btn-bg: rgba(255,255,255,0.05);
+  --social-btn-border: rgba(255,255,255,0.08);
+  --orbit-track: rgba(255,255,255,0.05);
+  --inactive-btn-bg: rgba(255,255,255,0.04);
+  --inactive-btn-border: rgba(255,255,255,0.08);
+}
+
+[data-theme="light"] {
+  --bg: #f0f4ff;
+  --text: #0f172a;
+  --glass-bg: rgba(255,255,255,0.7);
+  --glass-border: rgba(124,58,237,0.25);
+  --nav-bg: rgba(240,244,255,0.92);
+  --card-bg: rgba(255,255,255,0.75);
+  --muted: rgba(15,23,42,0.55);
+  --muted2: rgba(15,23,42,0.35);
+  --pill-bg: rgba(255,255,255,0.95);
+  --pill-border: rgba(124,58,237,0.35);
+  --terminal-bg: rgba(245,248,255,0.97);
+  --input-bg: rgba(15,23,42,0.04);
+  --input-border: rgba(124,58,237,0.2);
+  --social-btn-bg: rgba(124,58,237,0.07);
+  --social-btn-border: rgba(124,58,237,0.18);
+  --orbit-track: rgba(124,58,237,0.1);
+  --inactive-btn-bg: rgba(124,58,237,0.04);
+  --inactive-btn-border: rgba(124,58,237,0.12);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
-  background: #050912;
-  color: #f1f5f9;
+  background: var(--bg);
+  color: var(--text);
   font-family: 'Inter', -apple-system, sans-serif;
   overflow-x: hidden;
   cursor: none;
+  transition: background 0.4s ease, color 0.4s ease;
 }
+
+/* ── Light mode overrides ── */
+[data-theme="light"] .glass {
+  background: var(--card-bg);
+  border-color: rgba(124,58,237,0.2);
+  backdrop-filter: blur(24px);
+}
+[data-theme="light"] .gradient-text {
+  background: linear-gradient(135deg, #0066ff 0%, #7c3aed 45%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme="light"] .gradient-text-alt {
+  background: linear-gradient(135deg, #1e293b 0%, #7c3aed 60%, #0066ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme="light"] .grid-bg {
+  background-image:
+    linear-gradient(rgba(124,58,237,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,0.07) 1px, transparent 1px),
+    linear-gradient(rgba(0,102,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,102,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px;
+}
+[data-theme="light"] .text-white\/80  { color: rgba(15,23,42,0.85) !important; }
+[data-theme="light"] .text-white\/70  { color: rgba(15,23,42,0.72) !important; }
+[data-theme="light"] .text-white\/60  { color: rgba(15,23,42,0.62) !important; }
+[data-theme="light"] .text-white\/55  { color: rgba(15,23,42,0.58) !important; }
+[data-theme="light"] .text-white\/50  { color: rgba(15,23,42,0.52) !important; }
+[data-theme="light"] .text-white\/40  { color: rgba(15,23,42,0.42) !important; }
+[data-theme="light"] .text-white\/30  { color: rgba(15,23,42,0.32) !important; }
+[data-theme="light"] .text-white\/25  { color: rgba(15,23,42,0.26) !important; }
+[data-theme="light"] .text-white\/20  { color: rgba(15,23,42,0.22) !important; }
+[data-theme="light"] .text-white      { color: #0f172a !important; }
+[data-theme="light"] .bg-white\/5     { background: rgba(15,23,42,0.06) !important; }
+[data-theme="light"] .border-white\/5 { border-color: rgba(15,23,42,0.08) !important; }
+[data-theme="light"] .border-white\/8 { border-color: rgba(15,23,42,0.1) !important; }
+[data-theme="light"] .ambient-blob    { opacity: 0.06 !important; }
+[data-theme="light"] body             { cursor: none; }
+
+/* ── Light mode form inputs ── */
+[data-theme="light"] input,
+[data-theme="light"] textarea {
+  color: #0f172a !important;
+}
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+  color: rgba(15,23,42,0.3) !important;
+}
+
+/* ── Light mode scrollbar ── */
+[data-theme="light"] ::-webkit-scrollbar-track { background: #e8edff; }
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 4px; }
